@@ -1,5 +1,6 @@
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.security import OAuth2PasswordRequestForm
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from app.database import engine, get_db, Base
 from app.models import Blog, User
@@ -11,6 +12,14 @@ from app.utils import hash_password, verify_password
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI()
+
+app.add_middleware(
+        CORSMiddleware,
+        allow_origins=['http://localhost:4200'],
+        allow_credentials = True,
+        allow_methods = ['*'],
+        allow_headers = ['*']
+    )
 
 
 @app.post('/register', response_model= UserResponse, status_code=201)
